@@ -39,6 +39,7 @@
           lldb
           cargo-flamegraph
           bacon
+          cargo-aoc
         ];
 
       in
