@@ -16,9 +16,11 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.
 
 ---
 
-## Template setup
+## Use a similar template
 
-This template supports all major OS (macOS, Linux, Windows).
+I got this template from here: [the template repository](https://github.com/fspoettel/advent-of-code-rust).
+
+But, feel free to use my nix flake additions to make it easier to use on NixOS or anywhere you have nix installed.
 
 ### 📝 Create your repository
 
@@ -282,15 +284,6 @@ You can pass the report a tool like [dh-view](https://nnethercote.github.io/dh_v
 2.  Set breakpoints in your code. [^3]
 3.  Click _Debug_ next to the unit test or the _main_ function. [^4]
 4.  The debugger will halt your program at the specific line and allow you to inspect the local stack. [^5]
-
-## Useful crates
-
-- [itertools](https://crates.io/crates/itertools): Extends iterators with extra methods and adaptors. Frequently useful for aoc puzzles.
-- [regex](https://crates.io/crates/regex): Official regular expressions implementation for Rust.
-
-A curated list of popular crates can be found on [blessed.rs](https://blessed.rs/crates).
-
-Do you have aoc-specific crate recommendations? [Share them!](https://github.com/fspoettel/advent-of-code-rust/edit/main/README.md)
 
 ## Footnotes
 
