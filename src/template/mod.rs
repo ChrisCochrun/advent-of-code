@@ -1,10 +1,11 @@
-use std::{env, fs};
+use std::fs;
 
 pub mod aoc_cli;
 pub mod commands;
 pub mod runner;
 
 pub use day::*;
+use project_root::get_project_root;
 
 mod day;
 mod readme_benchmarks;
@@ -18,7 +19,7 @@ pub const ANSI_RESET: &str = "\x1b[0m";
 /// Helper function that reads a text file to a string.
 #[must_use]
 pub fn read_file(folder: &str, day: Day) -> String {
-    let cwd = env::current_dir().unwrap();
+    let cwd = get_project_root().unwrap();
     let filepath = cwd.join("data").join(folder).join(format!("{day}.txt"));
     let f = fs::read_to_string(filepath);
     f.expect("could not open input file")
@@ -27,7 +28,7 @@ pub fn read_file(folder: &str, day: Day) -> String {
 /// Helper function that reads a text file to string, appending a part suffix. E.g. like `01-2.txt`.
 #[must_use]
 pub fn read_file_part(folder: &str, day: Day, part: u8) -> String {
-    let cwd = env::current_dir().unwrap();
+    let cwd = get_project_root().unwrap();
     let filepath = cwd
         .join("data")
         .join(folder)
