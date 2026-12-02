@@ -1,8 +1,11 @@
 use std::{
     fs::{File, OpenOptions},
     io::Write,
+    path::PathBuf,
     process,
 };
+
+use project_root::get_project_root;
 
 use crate::template::Day;
 
@@ -15,6 +18,7 @@ const LAST_DAY_MODULE_TEMPLATE: &str = include_str!(concat!(
 ));
 
 fn safe_create_file(path: &str, overwrite: bool) -> Result<File, std::io::Error> {
+    dbg!(path);
     let mut file = OpenOptions::new();
     if overwrite {
         file.create(true);
@@ -33,11 +37,12 @@ fn create_file(path: &str) -> Result<File, std::io::Error> {
 }
 
 pub fn handle(day: Day, overwrite: bool) {
-    let input_path = format!("data/inputs/{day}.txt");
-    let example_path = format!("data/examples/{day}.txt");
-    let module_path = format!("src/bin/{day}.rs");
-
-    let mut file = match safe_create_file(&module_path, overwrite) {
+    let root_dir = get_project_root().unwrap();
+    let input_path = root_dir.join(PathBuf::from(format!("data/inputs/{day}.txt")));
+    let example_path = root_dir.join(PathBuf::from(format!("data/examples/{day}.txt")));
+    let module_path = root_dir.join(PathBuf::from(format!("src/bin/{day}.rs")));
+    dbg!(&module_path);
+    let mut file = match safe_create_file(&module_path.to_str().unwrap(), overwrite) {
         Ok(file) => file,
         Err(e) => {
             eprintln!("Failed to create module file: {e}");
@@ -57,7 +62,7 @@ pub fn handle(day: Day, overwrite: bool) {
             .as_bytes(),
     ) {
         Ok(()) => {
-            println!("Created module file \"{}\"", module_path);
+            println!("Created module file \"{:?}\"", module_path);
         }
         Err(e) => {
             eprintln!("Failed to write module contents: {e}");
@@ -65,9 +70,9 @@ pub fn handle(day: Day, overwrite: bool) {
         }
     }
 
-    match create_file(&input_path) {
+    match create_file(&input_path.to_str().unwrap()) {
         Ok(_) => {
-            println!("Created empty input file \"{}\"", input_path);
+            println!("Created empty input file \"{:?}\"", input_path);
         }
         Err(e) => {
             eprintln!("Failed to create input file: {e}");
@@ -75,9 +80,9 @@ pub fn handle(day: Day, overwrite: bool) {
         }
     }
 
-    match create_file(&example_path) {
+    match create_file(&example_path.to_str().unwrap()) {
         Ok(_) => {
-            println!("Created empty example file \"{}\"", example_path);
+            println!("Created empty example file \"{:?}\"", example_path);
         }
         Err(e) => {
             eprintln!("Failed to create example file: {e}");
