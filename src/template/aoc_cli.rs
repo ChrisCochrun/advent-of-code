@@ -1,8 +1,11 @@
 /// Wrapper module around the "aoc-cli" command-line.
 use std::{
     fmt::Display,
+    path::PathBuf,
     process::{Command, Output, Stdio},
 };
+
+use project_root::get_project_root;
 
 use crate::template::Day;
 
@@ -81,11 +84,15 @@ pub fn submit(day: Day, part: u8, result: &str) -> Result<Output, AocCommandErro
 }
 
 fn get_input_path(day: Day) -> String {
-    format!("data/inputs/{day}.txt")
+    let root_dir = get_project_root().unwrap();
+    let input_path = root_dir.join(PathBuf::from(format!("data/inputs/{day}.txt")));
+    input_path.into_string().unwrap()
 }
 
 fn get_puzzle_path(day: Day) -> String {
-    format!("data/puzzles/{day}.md")
+    let root_dir = get_project_root().unwrap();
+    let puzzle_path = root_dir.join(PathBuf::from(format!("data/puzzles/{day}.md")));
+    puzzle_path.into_string().unwrap()
 }
 
 fn get_year() -> Option<u16> {

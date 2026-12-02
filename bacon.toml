@@ -1,0 +1,4 @@
+[jobs.nextest]
+command = ["cargo", "nextest", "run"]
+need_stdout = true
+analyzer = "nextest"
