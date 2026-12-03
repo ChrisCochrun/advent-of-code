@@ -3,6 +3,13 @@ advent_of_code::solution!(3);
 pub fn part_one(input: &str) -> Option<u64> {
     let map: Vec<Vec<_>> = input.lines().map(|line| line.chars().collect()).collect();
     dbg!(&map);
+    for (line_index, line) in map.iter().enumerate() {
+        for (char_index, char) in line.iter().enumerate() {
+            if *char == '#' {
+                let rest_of_line = line.split_at(char_index).1;
+            }
+        }
+    }
     None
 }
 
